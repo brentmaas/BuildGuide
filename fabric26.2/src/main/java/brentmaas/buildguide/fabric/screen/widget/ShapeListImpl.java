@@ -4,7 +4,6 @@ import org.jetbrains.annotations.Nullable;
 
 import brentmaas.buildguide.common.BuildGuide;
 import brentmaas.buildguide.common.screen.widget.IShapeList;
-import brentmaas.buildguide.common.screen.widget.IShapeList.IEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;

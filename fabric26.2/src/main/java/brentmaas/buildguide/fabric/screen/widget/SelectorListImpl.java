@@ -4,7 +4,6 @@ import java.util.List;
 
 import brentmaas.buildguide.common.screen.AbstractScreenHandler.Translatable;
 import brentmaas.buildguide.common.screen.widget.ISelectorList;
-import brentmaas.buildguide.common.screen.widget.ISelectorList.IEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
