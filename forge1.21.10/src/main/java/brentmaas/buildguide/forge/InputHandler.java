@@ -19,8 +19,8 @@ public class InputHandler extends AbstractInputHandler{
 		this.eventInstance = event;
 	}
 	
-	public IKeyBind registerKeyBind(String name, int keyCode) {
-		return new KeyBindImpl(name, keyCode, eventInstance);
+	public IKeyBind registerKeyBind(String name, String keyName) {
+		return new KeyBindImpl(name, keyName, eventInstance);
 	}
 	
 	public void registerOnKeyInput() {
@@ -36,8 +36,8 @@ public class InputHandler extends AbstractInputHandler{
 		private KeyMapping bind;
 		private static final Category keyCategory = Category.register(ResourceLocation.tryBuild(BuildGuide.modid, BuildGuide.modid));
 		
-		public KeyBindImpl(String name, int keyCode, RegisterKeyMappingsEvent event) {
-			bind = new KeyMapping(name, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, keyCode, keyCategory);
+		public KeyBindImpl(String name, String keyName, RegisterKeyMappingsEvent event) {
+			bind = new KeyMapping(name, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.getKey(keyName).getValue(), keyCategory);
 			event.register(bind);
 		}
 		

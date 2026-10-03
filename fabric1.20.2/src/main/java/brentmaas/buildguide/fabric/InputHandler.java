@@ -9,8 +9,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
 public class InputHandler extends AbstractInputHandler {
-	public IKeyBind registerKeyBind(String name, int keyCode) {
-		return new KeyBindImpl(name, keyCode);
+	public IKeyBind registerKeyBind(String name, String keyName) {
+		return new KeyBindImpl(name, keyName);
 	}
 	
 	public void registerOnKeyInput() {
@@ -24,8 +24,8 @@ public class InputHandler extends AbstractInputHandler {
 	public class KeyBindImpl implements IKeyBind {
 		private KeyMapping bind;
 		
-		public KeyBindImpl(String name, int keyCode) {
-			bind = KeyBindingHelper.registerKeyBinding(new KeyMapping(name, InputConstants.Type.KEYSYM, keyCode, category));
+		public KeyBindImpl(String name, String keyName) {
+			bind = KeyBindingHelper.registerKeyBinding(new KeyMapping(name, InputConstants.Type.KEYSYM, InputConstants.getKey(keyName).getValue(), category));
 		}
 		
 		public boolean isDown() {

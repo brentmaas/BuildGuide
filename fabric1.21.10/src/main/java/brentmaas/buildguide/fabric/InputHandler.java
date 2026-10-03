@@ -12,8 +12,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
 public class InputHandler extends AbstractInputHandler {
-	public IKeyBind registerKeyBind(String name, int keyCode) {
-		return new KeyBindImpl(name, keyCode);
+	public IKeyBind registerKeyBind(String name, String keyName) {
+		return new KeyBindImpl(name, keyName);
 	}
 	
 	public void registerOnKeyInput() {
@@ -28,8 +28,8 @@ public class InputHandler extends AbstractInputHandler {
 		private static final Category keyCategory = Category.register(ResourceLocation.tryBuild(BuildGuide.modid, BuildGuide.modid));
 		private KeyMapping bind;
 		
-		public KeyBindImpl(String name, int keyCode) {
-			bind = KeyBindingHelper.registerKeyBinding(new KeyMapping(name, InputConstants.Type.KEYSYM, keyCode, keyCategory));
+		public KeyBindImpl(String name, String keyName) {
+			bind = KeyBindingHelper.registerKeyBinding(new KeyMapping(name, InputConstants.Type.KEYSYM, InputConstants.getKey(keyName).getValue(), keyCategory));
 		}
 		
 		public boolean isDown() {
